@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Native Natural Food – খাঁটি খেজুরের গুড়, রস, মধু ও ঘি</title>
+<meta name="description" content="১০০% প্রাকৃতিক খেজুরের গুড়, খেজুরের রস, মধু ও গাওয়া ঘি। সারা বাংলাদেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি।">
+<meta property="og:title" content="Native Natural Food">
+<meta property="og:description" content="খাঁটি খেজুরের গুড়, রস, মধু ও ঘি — প্রকৃতির ছোঁয়ায়, সুস্থতার সাথে">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">🚚 সারা বাংলাদেশে হোম ডেলিভারি &nbsp;•&nbsp; ক্যাশ অন ডেলিভারি &nbsp;•&nbsp; <span id="topPhone"></span></div>
+
+<header class="header">
+  <a class="brand" href="#top"><img id="brandLogo" alt="Native Natural Food"><span><b>Native</b><small>Natural Food</small></span></a>
+  <nav class="nav">
+    <a href="#products">পণ্য</a>
+    <a href="#why">কেন আমরা</a>
+    <a href="#contact">যোগাযোগ</a>
+  </nav>
+  <button class="cart-btn" id="openCart" aria-label="কার্ট">🛒 <span id="cartCount">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="pill">শীতের আনন্দে মেতে উঠুন</span>
+      <h1>প্রকৃতির ছোঁয়ায়,<br><em>সুস্থতার সাথে</em></h1>
+      <p>খাঁটি খেজুরের গুড়, রস, সরিষা ও খলিশা ফুলের মধু এবং গাওয়া ঘি — সরাসরি আমাদের কাছ থেকে, আপনার দরজায়।</p>
+      <div class="hero-cta">
+        <a class="btn" href="#products">এখনই অর্ডার করুন</a>
+        <a class="btn ghost" id="heroCall">📞 কল করুন</a>
+      </div>
+      <ul class="trust">
+        <li>✔ ১০০% প্রাকৃতিক</li>
+        <li>✔ কোনো রাসায়নিক নেই</li>
+        <li>✔ ক্যাশ অন ডেলিভারি</li>
+      </ul>
+    </div>
+    <div class="hero-img"><img src="images/hero.jpg" alt="খেজুরের গুড়ের সংগ্রহ"></div>
+  </section>
+
+  <section class="section" id="products">
+    <h2 class="title">আমাদের পণ্যসমূহ</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="section alt" id="why">
+    <h2 class="title">কেন Native Natural Food?</h2>
+    <div class="features">
+      <div class="feat"><span>🌴</span><h3>সরাসরি গাছি থেকে</h3><p>খেজুরের রস ও গুড় সংগ্রহ করা হয় সরাসরি, মাঝখানে কোনো ভেজাল নেই।</p></div>
+      <div class="feat"><span>🧪</span><h3>রাসায়নিকমুক্ত</h3><p>কোনো কেমিক্যাল বা কৃত্রিম রং ছাড়াই ১০০% প্রাকৃতিক।</p></div>
+      <div class="feat"><span>❄️</span><h3>বরফে সংরক্ষিত রস</h3><p>খেজুরের রস বরফ দেওয়া বক্সে তাজা অবস্থায় পাঠানো হয়।</p></div>
+      <div class="feat"><span>🚚</span><h3>সারা দেশে ডেলিভারি</h3><p>ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।</p></div>
+    </div>
+    <div class="ice-box">
+      <img src="images/ros-ice.jpg" alt="বরফে প্যাক করা খেজুরের রস">
+      <div><h3>তাজা রস, বরফে প্যাক</h3><p>অর্ডারের পর খেজুরের রস বরফ ভরা বক্সে প্যাক করে পাঠানো হয়, যাতে স্বাদ ও সতেজতা অটুট থাকে।</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="title">যোগাযোগ ও আউটলেট</h2>
+    <div class="contact">
+      <div>
+        <p>📍 <b>ঠিকানা:</b> <span id="addr"></span></p>
+        <p>📞 <b>ফোন:</b> <a id="phoneLink"></a></p>
+        <p>আমাদের আউটলেটে এসেও পণ্য নিতে পারবেন।</p>
+        <div class="hero-cta">
+          <a class="btn" id="callBtn">কল করুন</a>
+          <a class="btn wa" id="waBtn" target="_blank" rel="noopener">WhatsApp করুন</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <img id="footLogo" alt="">
+  <p>© <span id="year"></span> Native Natural Food. সর্বস্বত্ব সংরক্ষিত।</p>
+</footer>
+
+<!-- Floating contact buttons -->
+<div class="float">
+  <a id="floatWa" target="_blank" rel="noopener" class="f-wa" aria-label="WhatsApp">💬</a>
+  <a id="floatCall" class="f-call" aria-label="কল">📞</a>
+</div>
+
+<!-- Cart + Checkout drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3>আপনার অর্ডার</h3><button id="closeCart" aria-label="বন্ধ">✕</button></div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div id="checkout" hidden>
+      <h4>বিলিং তথ্য</h4>
+      <form id="orderForm" novalidate>
+        <label>আপনার নামঃ *<input name="name" required autocomplete="name"></label>
+        <label>মোবাইল নাম্বারঃ *<input name="phone" required inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX"></label>
+        <label>ঠিকানাঃ *<textarea name="address" rows="2" required autocomplete="street-address" placeholder="গ্রাম/মহল্লা, থানা, জেলা"></textarea></label>
+        <label>Order notes (optional)<input name="note"></label>
+
+        <h4>শিপিং</h4>
+        <label class="radio"><input type="radio" name="ship" value="inside" checked><span id="shipInLbl"></span></label>
+        <label class="radio"><input type="radio" name="ship" value="outside"><span id="shipOutLbl"></span></label>
+
+        <div class="totals">
+          <div><span>সাবটোটাল</span><b id="tSub"></b></div>
+          <div><span>ডেলিভারি চার্জ</span><b id="tShip"></b></div>
+          <div class="grand"><span>মোট</span><b id="tTotal"></b></div>
+        </div>
+
+        <div class="cod">💵 ক্যাশ অন ডেলিভারি — পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।</div>
+        <p class="err" id="formErr" hidden></p>
+        <button type="submit" class="btn full">অর্ডার সাবমিট করুন</button>
+        <p class="hint">অর্ডার সাবমিট করলে WhatsApp এ আপনার অর্ডারের বিবরণ খুলবে, সেটি পাঠিয়ে দিন।</p>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
