@@ -127,6 +127,17 @@
   </div>
 </aside>
 
+<!-- Netlify Forms: অর্ডার এই ফর্ম নামেই জমা হয় (ব্যবহারকারীর চোখে পড়ে না) -->
+<form name="orders" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="orders">
+  <input name="bot-field">
+  <input name="order_id"><input name="name"><input name="phone"><input name="address">
+  <input name="note"><input name="shipping"><input name="items">
+  <input name="subtotal"><input name="shipping_fee"><input name="total">
+</form>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script src="products.js"></script>
 <script src="app.js"></script>
 </body>

@@ -116,3 +116,8 @@ button{font:inherit;cursor:pointer}
   .card h3{font-size:.95rem}.card p{display:none}
   .card .row{flex-direction:column}
 }
+
+/* কার্টে যোগের মেসেজ */
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--green-d);color:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:70;max-width:92vw;display:flex;gap:10px;align-items:center}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{background:var(--gold);color:#222;border:0;border-radius:999px;padding:3px 12px;font-weight:700;white-space:nowrap}

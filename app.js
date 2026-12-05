@@ -36,7 +36,7 @@
         ? '<div class="price">' + money(p.price) + " <small>/ " + p.unit + "</small></div>"
         : '<div class="price ask">দাম জানতে যোগাযোগ করুন</div>';
       var buy = p.price != null
-        ? '<button class="btn" data-add="' + p.id + '">অর্ডার করুন</button>'
+        ? '<button class="btn sm-ghost" data-cart="' + p.id + '">🛒 কার্টে যোগ করুন</button><button class="btn" data-add="' + p.id + '">অর্ডার করুন</button>'
         : '<a class="btn" href="https://wa.me/' + SITE.whatsapp + "?text=" + encodeURIComponent("আসসালামু আলাইকুম, \"" + p.name + "\" এর দাম জানতে চাই।") + '" target="_blank" rel="noopener">দাম জানুন</a>';
       return '<article class="card"><div class="ph">' +
         (p.badge ? '<span class="badge">' + p.badge + "</span>" : "") +
@@ -50,16 +50,31 @@
     activeCat = b.dataset.c; renderTabs(); renderGrid();
   });
   $("#grid").addEventListener("click", function (e) {
+    var c = e.target.closest("[data-cart]");
+    if (c) { addToCart(c.dataset.cart, false); return; }   // শুধু কার্টে যোগ, কেনাকাটা চলবে
     var b = e.target.closest("[data-add]"); if (!b) return;
-    addToCart(b.dataset.add);
+    addToCart(b.dataset.add, true);                        // সরাসরি অর্ডার, চেকআউট খুলবে
   });
 
   // ---------- cart ----------
-  function addToCart(id) {
+  var toastTimer;
+  function toast(msg) {
+    var t = $("#toast");
+    t.innerHTML = msg + ' <button id="toastView">কার্ট দেখুন</button>';
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800);
+  }
+  function addToCart(id, openNow) {
     var it = cart.filter(function (c) { return c.id === id; })[0];
     if (it) it.qty++; else cart.push({ id: id, qty: 1 });
-    save(); renderCart(); openDrawer();
+    save(); renderCart();
+    if (openNow) { openDrawer(); }
+    else { toast("✅ " + find(id).name + " কার্টে যোগ হয়েছে"); }
   }
+  document.addEventListener("click", function (e) {
+    if (e.target.id === "toastView") { $("#toast").classList.remove("show"); openDrawer(); }
+  });
   function subtotal() {
     return cart.reduce(function (s, c) { var p = find(c.id); return s + (p && p.price ? p.price * c.qty : 0); }, 0);
   }
@@ -116,14 +131,30 @@
       var p = find(c.id);
       return (i + 1) + ". " + p.name + " × " + c.qty + " = " + (p.price * c.qty) + "৳";
     });
-    var sub = subtotal();
-    var msg = "🛒 নতুন অর্ডার — " + SITE.name + "\n\n" + lines.join("\n") +
-      "\n\nসাবটোটাল: " + sub + "৳\nডেলিভারি (" + ship.label + "): " + ship.fee + "৳\nমোট: " + (sub + ship.fee) + "৳" +
+    var sub = subtotal(), total = sub + ship.fee;
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var orderId = "NNF-" + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + "-" + Math.floor(1000 + Math.random() * 9000);
+    var note = f.note.value.trim();
+    var msg = "🛒 নতুন অর্ডার (" + orderId + ") — " + SITE.name + "\n\n" + lines.join("\n") +
+      "\n\nসাবটোটাল: " + sub + "৳\nডেলিভারি (" + ship.label + "): " + ship.fee + "৳\nমোট: " + total + "৳" +
       "\nপেমেন্ট: ক্যাশ অন ডেলিভারি\n\nনাম: " + name + "\nমোবাইল: " + phone + "\nঠিকানা: " + addr +
-      (f.note.value.trim() ? "\nনোট: " + f.note.value.trim() : "");
+      (note ? "\nনোট: " + note : "");
+
+    // 1) WhatsApp আগে খুলি (ক্লিকের সাথে সাথে, নইলে ফোনের ব্রাউজার আটকে দেয়)
     window.open("https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+
+    // 2) একই অর্ডার Netlify Forms-এ জমা (ক্রেতা WhatsApp না চাপলেও অর্ডার হারাবে না)
+    var data = {
+      "form-name": "orders", "order_id": orderId, "name": name, "phone": phone, "address": addr,
+      "note": note, "shipping": ship.label, "items": lines.join(" | "),
+      "subtotal": sub, "shipping_fee": ship.fee, "total": total
+    };
+    var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(data[k]); }).join("&");
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body, keepalive: true })
+      .catch(function () { /* নেট সমস্যা হলে WhatsApp মেসেজ তো আছেই */ });
+
     cart = []; save(); renderCart(); f.reset(); closeDrawer();
-    alert("ধন্যবাদ! WhatsApp এ অর্ডারের মেসেজটি পাঠিয়ে দিন, আমরা শীঘ্রই কনফার্ম করব।");
+    alert("ধন্যবাদ! আপনার অর্ডার নম্বর: " + orderId + "\nWhatsApp এ অর্ডারের মেসেজটি পাঠিয়ে দিন, আমরা শীঘ্রই কনফার্ম করব।");
   });
 
   renderTabs(); renderGrid(); renderCart();
