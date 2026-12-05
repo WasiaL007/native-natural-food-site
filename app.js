@@ -175,7 +175,7 @@
   var track = $("#track"), dotsEl = $("#dots"), n = SLIDES.length, cur = 0, timer = null, resumeT;
   track.innerHTML = SLIDES.map(function (s, i) {
     var media = s.brand
-      ? '<div class="s-img brand-img"><img src="' + SITE.logo + '" alt="Native Natural Food"></div>'
+      ? '<div class="s-img brand-img"><img src="' + SITE.logo + '" alt="Native Natural Food"><span class="brand-tagline">প্রকৃতির ছোঁয়ায়, সুস্থতার সাথে</span></div>'
       : '<div class="s-img"><img ' + (i > 1 ? 'loading="lazy" ' : "") + 'src="' + s.image + '" alt="' + s.title + '"></div>';
     return '<div class="slide' + (s.brand ? " brand" : "") + '" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + n + '">' + media +
       '<div class="s-body"><h2>' + s.title + "</h2><p>" + s.text + '</p><button class="btn s-cta" data-c="' + s.cat + '">' + s.cta + "</button></div></div>";
