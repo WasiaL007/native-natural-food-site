@@ -20,10 +20,10 @@ const SITE = {
 
 const CATEGORIES = [
   { id: "all", name: "সব পণ্য" },
-  { id: "gur", name: "খেজুরের গুড়" },
-  { id: "ros", name: "খেজুরের রস" },
-  { id: "modhu", name: "মধু" },
-  { id: "ghee", name: "ঘি" }
+  { id: "gur", name: "খেজুরের গুড়", image: "images/premium-patali.jpg" },
+  { id: "ros", name: "খেজুরের রস", image: "images/khejur-ros.jpg" },
+  { id: "modhu", name: "মধু", image: "images/khalisha-modhu.jpg" },
+  { id: "ghee", name: "ঘি", image: "images/gawa-ghee.jpg" }
 ];
 
 const PRODUCTS = [
@@ -79,7 +79,7 @@ const PRODUCTS = [
     price: null,
     unit: "জার",
     badge: "",
-    desc: "শীতের মিষ্টি স্মৃতি ফিরিয়ে আনে ঝোলা গুড়।",
+    desc: "খেজুরের পারার খাঁটি ঝোলা গুড়, মিষ্টি স্মৃতি ফিরিয়ে আনে।",
     emoji: "🍯"
   },
   {
@@ -148,4 +148,31 @@ const PRODUCTS = [
     desc: "থাকুক আপনার প্রতিদিনের খাদ্য তালিকায়।",
     emoji: "🧈"
   }
+];
+
+/* ============================================================
+   হোমপেজের স্লাইডার। এখান থেকে স্লাইড যোগ/বাদ/বদলান।
+   image: ছবির পাথ  |  cat: বাটনে চাপলে কোন ক্যাটাগরি খুলবে (all/gur/ros/modhu/ghee)
+   brand: true হলে ছবির বদলে লোগোসহ সবুজ স্লাইড দেখায়
+   ============================================================ */
+const SLIDES = [
+  { brand: true,
+    title: "খাঁটি স্বাদ, প্রাকৃতিক উপাদান",
+    text: "খেজুরের গুড়, মধু, ঘি ও আরও অনেক কিছু — সরাসরি আপনার দরজায়।",
+    cta: "সব পণ্য দেখুন", cat: "all", image: "images/logo.png" },
+  { title: "খেজুরের পাটালি ও গুড়",
+    text: "দেশি স্বাদের খাঁটি গুড়, ১০০% প্রাকৃতিক ও রাসায়নিকমুক্ত।",
+    cta: "গুড় দেখুন", cat: "gur", image: "images/premium-patali.jpg" },
+  { title: "চকোলেট গুড়",
+    text: "খেজুরের সকল গুড়ের মধ্যে সেরা গুড়।",
+    cta: "অর্ডার করুন", cat: "gur", image: "images/chocolate-gur.jpg" },
+  { title: "খাঁটি মধুর সংগ্রহ",
+    text: "সরিষা, সুন্দরবনের খলিশা ও কালোজিরা ফুলের মধু। চায়ের কাপে চিনি নয়, থাকুক মধুর ছোঁয়া।",
+    cta: "মধু দেখুন", cat: "modhu", image: "images/khalisha-modhu.jpg" },
+  { title: "প্রিমিয়াম গাওয়া ঘি",
+    text: "থাকুক আপনার প্রতিদিনের খাদ্য তালিকায়।",
+    cta: "ঘি দেখুন", cat: "ghee", image: "images/gawa-ghee.jpg" },
+  { title: "খেজুরের রস",
+    text: "১০০% প্রাকৃতিক ও খাঁটি রস, বরফে প্যাক করে সারা বাংলাদেশে হোম ডেলিভারি।",
+    cta: "রস দেখুন", cat: "ros", image: "images/khejur-ros.jpg" }
 ];

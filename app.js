@@ -15,8 +15,9 @@
   $("#brandLogo").src = SITE.logo; $("#footLogo").src = SITE.logo;
   $("#topPhone").textContent = "📞 " + SITE.phone;
   $("#addr").textContent = SITE.address;
+  $("#trustPhone").textContent = SITE.phone;
   $("#phoneLink").textContent = SITE.phone; $("#phoneLink").href = "tel:" + SITE.phone;
-  ["#heroCall", "#callBtn", "#floatCall"].forEach(function (s) { $(s).href = "tel:" + SITE.phone; });
+  ["#callBtn", "#floatCall"].forEach(function (s) { $(s).href = "tel:" + SITE.phone; });
   ["#waBtn", "#floatWa"].forEach(function (s) { $(s).href = "https://wa.me/" + SITE.whatsapp; });
   $("#year").textContent = new Date().getFullYear();
   $("#shipInLbl").textContent = SITE.shipping.inside.label + ": " + money(SITE.shipping.inside.fee);
@@ -85,7 +86,7 @@
   function renderCart() {
     cart = cart.filter(function (c) { var p = find(c.id); return p && p.price != null; });
     var count = cart.reduce(function (s, c) { return s + c.qty; }, 0);
-    $("#cartCount").textContent = bn(count);
+    $("#cartCount").textContent = count;
     if (!cart.length) {
       $("#cartItems").innerHTML = '<div class="empty">🛒 আপনার কার্ট খালি। পণ্য বেছে নিন।</div>';
       $("#checkout").hidden = true; return;
@@ -156,6 +157,57 @@
     cart = []; save(); renderCart(); f.reset(); closeDrawer();
     alert("ধন্যবাদ! আপনার অর্ডার নম্বর: " + orderId + "\nWhatsApp এ অর্ডারের মেসেজটি পাঠিয়ে দিন, আমরা শীঘ্রই কনফার্ম করব।");
   });
+
+  // ---------- ক্যাটাগরি বাছাই (স্লাইড ও ক্যাটাগরি-টাইল থেকে) ----------
+  function selectCategory(id) {
+    activeCat = id; renderTabs(); renderGrid();
+    $("#products").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  var tiles = CATEGORIES.filter(function (c) { return c.id !== "all"; });
+  $("#catTiles").innerHTML = tiles.map(function (c) {
+    return '<button class="tile" data-c="' + c.id + '"><img loading="lazy" src="' + c.image + '" alt=""><span>' + c.name + "</span></button>";
+  }).join("");
+  $("#catTiles").addEventListener("click", function (e) {
+    var b = e.target.closest(".tile"); if (b) selectCategory(b.dataset.c);
+  });
+
+  // ---------- স্লাইডার ----------
+  var track = $("#track"), dotsEl = $("#dots"), n = SLIDES.length, cur = 0, timer = null, resumeT;
+  track.innerHTML = SLIDES.map(function (s, i) {
+    var media = s.brand
+      ? '<div class="s-img brand-img"><img src="' + SITE.logo + '" alt="Native Natural Food"></div>'
+      : '<div class="s-img"><img ' + (i > 1 ? 'loading="lazy" ' : "") + 'src="' + s.image + '" alt="' + s.title + '"></div>';
+    return '<div class="slide' + (s.brand ? " brand" : "") + '" aria-roledescription="slide" aria-label="' + (i + 1) + " / " + n + '">' + media +
+      '<div class="s-body"><h2>' + s.title + "</h2><p>" + s.text + '</p><button class="btn s-cta" data-c="' + s.cat + '">' + s.cta + "</button></div></div>";
+  }).join("");
+  dotsEl.innerHTML = SLIDES.map(function (s, i) { return '<button data-i="' + i + '" aria-label="স্লাইড ' + (i + 1) + '"></button>'; }).join("");
+  function paintDots() {
+    Array.prototype.forEach.call(dotsEl.children, function (d, i) { d.className = i === cur ? "on" : ""; });
+  }
+  function go(i) {
+    cur = (i + n) % n;
+    track.scrollTo({ left: cur * track.clientWidth, behavior: "smooth" });
+    paintDots();
+  }
+  var st;
+  track.addEventListener("scroll", function () {
+    clearTimeout(st);
+    st = setTimeout(function () { cur = Math.round(track.scrollLeft / track.clientWidth); paintDots(); }, 80);
+  });
+  $("#prev").addEventListener("click", function () { go(cur - 1); pause(); });
+  $("#next").addEventListener("click", function () { go(cur + 1); pause(); });
+  dotsEl.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { go(+b.dataset.i); pause(); } });
+  track.addEventListener("click", function (e) {
+    var b = e.target.closest(".s-cta"); if (b) selectCategory(b.dataset.c);
+  });
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function play() { if (reduce || timer) return; timer = setInterval(function () { go(cur + 1); }, 5000); }
+  function stop() { clearInterval(timer); timer = null; }
+  function pause() { stop(); clearTimeout(resumeT); resumeT = setTimeout(play, 8000); }
+  ["touchstart", "mouseenter", "focusin"].forEach(function (ev) { $("#slider").addEventListener(ev, pause, { passive: true }); });
+  window.addEventListener("resize", function () { track.scrollTo({ left: cur * track.clientWidth }); });
+  document.addEventListener("visibilitychange", function () { if (document.hidden) stop(); else play(); });
+  paintDots(); play();
 
   renderTabs(); renderGrid(); renderCart();
 })();

@@ -7,7 +7,7 @@
 <meta name="description" content="১০০% প্রাকৃতিক খেজুরের গুড়, খেজুরের রস, মধু ও গাওয়া ঘি। সারা বাংলাদেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি।">
 <meta property="og:title" content="Native Natural Food">
 <meta property="og:description" content="খাঁটি খেজুরের গুড়, রস, মধু ও ঘি — প্রকৃতির ছোঁয়ায়, সুস্থতার সাথে">
-<meta property="og:image" content="images/hero.jpg">
+<meta property="og:image" content="images/logo.png">
 <link rel="icon" href="images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,22 +29,28 @@
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="hero-text">
-      <span class="pill">শীতের আনন্দে মেতে উঠুন</span>
-      <h1>প্রকৃতির ছোঁয়ায়,<br><em>সুস্থতার সাথে</em></h1>
-      <p>খাঁটি খেজুরের গুড়, রস, সরিষা ও খলিশা ফুলের মধু এবং গাওয়া ঘি — সরাসরি আমাদের কাছ থেকে, আপনার দরজায়।</p>
-      <div class="hero-cta">
-        <a class="btn" href="#products">এখনই অর্ডার করুন</a>
-        <a class="btn ghost" id="heroCall">📞 কল করুন</a>
-      </div>
-      <ul class="trust">
-        <li>✔ ১০০% প্রাকৃতিক</li>
-        <li>✔ কোনো রাসায়নিক নেই</li>
-        <li>✔ ক্যাশ অন ডেলিভারি</li>
-      </ul>
+  <section class="hero2">
+    <div class="hero-head">
+      <h1>Native Natural Food</h1>
+      <p>প্রকৃতির ছোঁয়ায়, সুস্থতার সাথে</p>
     </div>
-    <div class="hero-img"><img src="images/hero.jpg" alt="খেজুরের গুড়ের সংগ্রহ"></div>
+
+    <div class="slider" id="slider" role="region" aria-label="বিশেষ পণ্য">
+      <div class="track" id="track"></div>
+      <button class="nav-btn prev" id="prev" aria-label="আগের স্লাইড">&#8249;</button>
+      <button class="nav-btn next" id="next" aria-label="পরের স্লাইড">&#8250;</button>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <ul class="trust-strip">
+      <li><span>🌿</span><b>100% প্রাকৃতিক</b><small>খাঁটি ও ভেজালমুক্ত</small></li>
+      <li><span>🚚</span><b>সারা দেশে ডেলিভারি</b><small>হোম ডেলিভারি</small></li>
+      <li><span>💵</span><b>ক্যাশ অন ডেলিভারি</b><small>হাতে পেয়ে মূল্য দিন</small></li>
+      <li><span>📞</span><b>অর্ডারে সহায়তা</b><small id="trustPhone"></small></li>
+    </ul>
+
+    <h2 class="mini-title">ক্যাটাগরি অনুযায়ী কিনুন</h2>
+    <div class="cat-tiles" id="catTiles"></div>
   </section>
 
   <section class="section" id="products">
