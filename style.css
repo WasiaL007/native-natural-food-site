@@ -161,7 +161,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:800px){
   .slide{grid-template-columns:1fr}
   .s-img{aspect-ratio:1/1;max-height:340px}
-  .slide.brand .s-img{width:min(100%,280px);aspect-ratio:1/1;padding:16px;max-height:none}
+  .slide.brand .s-img{width:100%;max-width:none;height:340px;min-height:0;aspect-ratio:auto;padding:16px;margin:0;border-radius:0;background:linear-gradient(135deg,#14501f,#1f6b2c 60%,#3d8d2a);box-sizing:border-box}
   .slide.brand .s-img img{width:min(160px,55%);height:auto;aspect-ratio:1/1;object-fit:contain}
   .s-body{padding:16px 18px 42px}
   .nav-btn{width:34px;height:34px;font-size:1.3rem}
